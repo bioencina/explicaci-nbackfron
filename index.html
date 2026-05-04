@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mapa interactivo Frontend Backend Gemini</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f1f4f8;
+    margin: 0;
+    padding: 20px;
+  }
+
+  h1, h2 {
+    text-align: center;
+  }
+
+  .panel {
+    max-width: 1150px;
+    margin: 20px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 0 10px #aaa;
+  }
+
+  .mapa {
+    display: grid;
+    grid-template-columns: 1fr 70px 1fr 70px 1fr;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .bloque {
+    padding: 18px;
+    border-radius: 14px;
+    min-height: 190px;
+    text-align: center;
+    border: 4px solid transparent;
+  }
+
+  .frontend { background: #dff0ff; }
+  .backend { background: #fff0cc; }
+  .gemini { background: #e5ffe5; }
+
+  .flecha {
+    text-align: center;
+    font-size: 42px;
+  }
+
+  .nota {
+    background: #fff7d6;
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 15px;
+    font-size: 17px;
+  }
+
+  details {
+    background: #f5f5f5;
+    padding: 14px;
+    border-radius: 12px;
+    margin: 12px 0;
+    border-left: 6px solid #007bff;
+  }
+
+  summary {
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .codigo {
+    background: #222;
+    color: #0f0;
+    padding: 12px;
+    border-radius: 10px;
+    font-family: Consolas, monospace;
+    overflow-x: auto;
+    margin-top: 8px;
+  }
+
+  .explica {
+    background: white;
+    border-left: 5px solid #28a745;
+    padding: 10px;
+    margin: 8px 0 14px 0;
+    border-radius: 8px;
+  }
+
+  .importante {
+    background: #ffe0e0;
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 10px;
+  }
+
+  .correcto {
+    background: #e1ffe1;
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 10px;
+  }
+
+  .pasos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .paso {
+    background: #eee;
+    padding: 12px;
+    border-radius: 10px;
+    min-height: 110px;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>🧠 Mapa interactivo: Frontend, Backend y Gemini</h1>
+
+<div class="panel">
+  <h2>1. Esquema general</h2>
+
+  <div class="mapa">
+
+    <div class="bloque frontend">
+      <h2>Frontend</h2>
+      <p>Es la página HTML del alumno.</p>
+      <p>Recoge la pregunta y la envía al servidor.</p>
+      <p><b>Aquí va la URL del servidor.</b></p>
+    </div>
+
+    <div class="flecha">➡️</div>
+
+    <div class="bloque backend">
+      <h2>Backend</h2>
+      <p>Es el Apps Script.</p>
+      <p>Recibe la petición con <b>doPost(e)</b>.</p>
+      <p><b>Aquí va la clave de Gemini.</b></p>
+    </div>
+
+    <div class="flecha">➡️</div>
+
+    <div class="bloque gemini">
+      <h2>Gemini API</h2>
+      <p>Es el servicio de IA.</p>
+      <p>Recibe el prompt.</p>
+      <p>Devuelve una respuesta.</p>
+    </div>
+
+  </div>
+
+  <div class="nota">
+    <b>Idea clave:</b> el alumno no se conecta directamente a Gemini.  
+    El alumno se conecta a Apps Script, y Apps Script se conecta a Gemini.
+  </div>
+</div>
+
+<div class="panel">
+  <h2>2. Recorrido de la pregunta</h2>
+
+  <div class="pasos">
+    <div class="paso">
+      <h3>1️⃣ Usuario</h3>
+      <p>Escribe una pregunta en el textarea.</p>
+    </div>
+
+    <div class="paso">
+      <h3>2️⃣ Frontend</h3>
+      <p>JavaScript recoge el texto y hace un <b>fetch()</b>.</p>
+    </div>
+
+    <div class="paso">
+      <h3>3️⃣ Backend</h3>
+      <p>Apps Script recibe el POST con <b>doPost(e)</b>.</p>
+    </div>
+
+    <div class="paso">
+      <h3>4️⃣ Gemini</h3>
+      <p>Gemini genera la respuesta y esta vuelve a la web.</p>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>3. Despliega cada parte para ver código explicado</h2>
+
+  <details open>
+    <summary>🌐 FRONTEND: ¿dónde se conecta con el servidor?</summary>
+
+    <p>La conexión con el servidor se hace con <b>fetch()</b>.</p>
+
+    <div class="codigo">
+const r = await fetch("URL_DEL_SERVIDOR_DE_APPS_SCRIPT", {
+    </div>
+
+    <div class="explica">
+      Esta línea abre una comunicación con el servidor.  
+      La URL es la dirección de Apps Script que termina normalmente en <b>/exec</b>.
+    </div>
+
+    <div class="codigo">
+method: "POST",
+    </div>
+
+    <div class="explica">
+      Indica que vamos a enviar datos al servidor.  
+      En este caso, enviamos la pregunta que ha escrito el usuario.
+    </div>
+
+    <div class="codigo">
+body: JSON.stringify({
+  pregunta: texto
+})
+    </div>
+
+    <div class="explica">
+      Aquí se crea el paquete que viaja al servidor.  
+      La pregunta se envía en formato JSON con el nombre <b>pregunta</b>.
+    </div>
+
+    <div class="codigo">
+});
+    </div>
+
+    <div class="explica">
+      Se cierra la llamada al servidor.  
+      El navegador queda esperando la respuesta.
+    </div>
+
+    <div class="correcto">
+      <b>La URL sí va en el frontend.</b><br>
+      Es necesaria para saber a qué servidor se envía la pregunta.
+    </div>
+
+    <div class="importante">
+      <b>La clave de Gemini NO va en el frontend.</b><br>
+      Si se pusiera en el HTML, cualquier persona podría verla.
+    </div>
+  </details>
+
+  <details>
+    <summary>📤 FRONTEND: script de conexión explicado</summary>
+
+    <div class="codigo">
+const boton = document.getElementById("boton");
+    </div>
+    <div class="explica">
+      Busca en el HTML el botón que tiene el identificador <b>boton</b>.
+      Así JavaScript podrá saber cuándo el usuario hace clic.
+    </div>
+
+    <div class="codigo">
+const pregunta = document.getElementById("pregunta");
+    </div>
+    <div class="explica">
+      Busca la caja de texto donde el usuario escribe la pregunta.
+    </div>
+
+    <div class="codigo">
+const respuesta = document.getElementById("respuesta");
+    </div>
+    <div class="explica">
+      Busca la zona de la página donde se mostrará la respuesta recibida del servidor.
+    </div>
+
+    <div class="codigo">
+boton.addEventListener("click", async function () {
+    </div>
+    <div class="explica">
+      Le dice al navegador: “cuando el usuario pulse el botón, ejecuta estas instrucciones”.
+      La palabra <b>async</b> permite esperar la respuesta del servidor.
+    </div>
+
+    <div class="codigo">
+const texto = pregunta.value.trim();
+    </div>
+    <div class="explica">
+      Lee lo que el usuario ha escrito.  
+      <b>trim()</b> elimina espacios al principio y al final.
+    </div>
+
+    <div class="codigo">
+if (texto === "") {
+  respuesta.textContent = "Por favor, escribe una pregunta.";
+  return;
+}
+    </div>
+    <div class="explica">
+      Comprueba si la caja está vacía.  
+      Si no hay pregunta, muestra un aviso y no envía nada al servidor.
+    </div>
+
+    <div class="codigo">
+respuesta.textContent = "Consultando al servidor...";
+    </div>
+    <div class="explica">
+      Muestra un mensaje mientras la web espera la respuesta.
+    </div>
+
+    <div class="codigo">
+const r = await fetch("URL_DEL_SERVIDOR_DE_APPS_SCRIPT", {
+  method: "POST",
+  body: JSON.stringify({
+    pregunta: texto
+  })
+});
+    </div>
+    <div class="explica">
+      Envía la pregunta al servidor mediante una petición POST.
+      <b>await</b> significa que el programa espera hasta recibir respuesta.
+    </div>
+
+    <div class="codigo">
+const datos = await r.json();
+    </div>
+    <div class="explica">
+      Convierte la respuesta del servidor en un objeto JavaScript que podemos leer.
+    </div>
+
+    <div class="codigo">
+respuesta.textContent = datos.respuesta;
+    </div>
+    <div class="explica">
+      Muestra en la página la respuesta que ha enviado Apps Script.
+    </div>
+  </details>
+
+  <details>
+    <summary>🖥️ BACKEND: función doPost(e) explicada</summary>
+
+    <div class="codigo">
+function doPost(e) {
+    </div>
+    <div class="explica">
+      Esta función se ejecuta automáticamente cuando el frontend hace una petición POST.
+      La letra <b>e</b> contiene los datos que llegan desde la web.
+    </div>
+
+    <div class="codigo">
+const datos = JSON.parse(e.postData.contents);
+    </div>
+    <div class="explica">
+      El frontend envía los datos como texto JSON.  
+      <b>JSON.parse()</b> convierte ese texto en un objeto que Apps Script puede usar.
+    </div>
+
+    <div class="codigo">
+const pregunta = datos.pregunta;
+    </div>
+    <div class="explica">
+      Extrae la pregunta que escribió el usuario.
+      Este nombre coincide con el que se envió desde el frontend:
+      <b>{ pregunta: texto }</b>.
+    </div>
+
+    <div class="codigo">
+// Aquí se manda la pregunta a Gemini
+    </div>
+    <div class="explica">
+      En esta parte el backend prepara la petición para la IA.
+      El alumno no habla directamente con Gemini: lo hace el servidor.
+    </div>
+
+    <div class="codigo">
+return ContentService
+  .createTextOutput(JSON.stringify({
+    respuesta: "Respuesta generada"
+  }))
+  .setMimeType(ContentService.MimeType.JSON);
+    </div>
+    <div class="explica">
+      Devuelve una respuesta al frontend en formato JSON.
+      El frontend después la lee con <b>datos.respuesta</b>.
+    </div>
+  </details>
+
+  <details>
+    <summary>🔑 BACKEND: dónde va la clave de Gemini</summary>
+
+    <div class="codigo">
+const apiKey = "TU_CLAVE_DE_GEMINI";
+    </div>
+
+    <div class="explica">
+      Esta clave permite que Apps Script pueda usar Gemini.  
+      Funciona como una llave de acceso al servicio de IA.
+    </div>
+
+    <div class="importante">
+      La clave debe estar en el backend, nunca en el frontend.
+    </div>
+
+    <div class="codigo">
+const apiKey = PropertiesService
+  .getScriptProperties()
+  .getProperty("GEMINI_API_KEY");
+    </div>
+
+    <div class="explica">
+      Esta es una forma más segura.  
+      La clave se guarda en las propiedades del proyecto de Apps Script y no aparece escrita directamente en el código.
+    </div>
+
+    <div class="codigo">
+Configuración del proyecto
+→ Propiedades del script
+→ Añadir propiedad
+Nombre: GEMINI_API_KEY
+Valor: tu_clave_de_Gemini
+    </div>
+
+    <div class="explica">
+      Aquí se configura la clave dentro de Apps Script.
+    </div>
+  </details>
+
+  <details>
+    <summary>🤖 BACKEND: conexión con Gemini API explicada</summary>
+
+    <div class="codigo">
+const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent";
+    </div>
+
+    <div class="explica">
+      Esta es la dirección del servicio de Gemini al que se conecta Apps Script.
+    </div>
+
+    <div class="codigo">
+const body = {
+  contents: [
+    {
+      parts: [
+        { text: pregunta }
+      ]
+    }
+  ]
+};
+    </div>
+
+    <div class="explica">
+      Aquí se construye el mensaje que se envía a Gemini.
+      En este caso, se manda la pregunta del usuario.
+    </div>
+
+    <div class="codigo">
+const options = {
+  method: "post",
+  contentType: "application/json",
+  headers: {
+    "x-goog-api-key": apiKey
+  },
+  payload: JSON.stringify(body),
+  muteHttpExceptions: true
+};
+    </div>
+
+    <div class="explica">
+      Aquí se configura la petición:
+      <ul>
+        <li><b>method</b>: indica que se envían datos.</li>
+        <li><b>contentType</b>: indica que enviamos JSON.</li>
+        <li><b>headers</b>: incluye la clave de Gemini.</li>
+        <li><b>payload</b>: contiene la pregunta.</li>
+      </ul>
+    </div>
+
+    <div class="codigo">
+const respuestaGemini = UrlFetchApp.fetch(url, options);
+    </div>
+
+    <div class="explica">
+      Apps Script envía la pregunta a Gemini y guarda la respuesta recibida.
+    </div>
+  </details>
+
+  <details>
+    <summary>📥 BACKEND: devolver la respuesta al frontend</summary>
+
+    <div class="codigo">
+const textoBruto = respuestaGemini.getContentText();
+    </div>
+
+    <div class="explica">
+      Obtiene la respuesta completa que ha devuelto Gemini.
+    </div>
+
+    <div class="codigo">
+const json = JSON.parse(textoBruto);
+    </div>
+
+    <div class="explica">
+      Convierte la respuesta de Gemini en un objeto que podemos consultar.
+    </div>
+
+    <div class="codigo">
+const textoRespuesta =
+  json.candidates[0].content.parts[0].text;
+    </div>
+
+    <div class="explica">
+      Extrae solo el texto generado por Gemini.
+    </div>
+
+    <div class="codigo">
+return ContentService
+  .createTextOutput(JSON.stringify({
+    respuesta: textoRespuesta
+  }))
+  .setMimeType(ContentService.MimeType.JSON);
+    </div>
+
+    <div class="explica">
+      Envía la respuesta al frontend.
+      Por eso el HTML puede mostrarla con <b>datos.respuesta</b>.
+    </div>
+  </details>
+</div>
+
+<div class="panel">
+  <h2>4. Qué debe cambiar cada alumno</h2>
+
+  <div class="nota">
+    <b>Si usas mi servidor:</b><br>
+    Solo debes poner en el frontend la URL que aparece en el código de la actividad 2.
+  </div>
+
+  <div class="nota">
+    <b>Si creas tu propio servidor:</b><br>
+    1. Crear clave de Gemini con una cuenta Gmail personal.<br>
+    2. Crear proyecto en Apps Script.<br>
+    3. Copiar el backend.<br>
+    4. Poner su clave en el backend.<br>
+    5. Implementar como aplicación web.<br>
+    6. Copiar la URL generada.<br>
+    7. Cambiar la URL del fetch en su frontend.
+  </div>
+
+  <div class="importante">
+    <b>Regla de seguridad:</b><br>
+    La URL del servidor puede estar en el HTML.<br>
+    La clave de Gemini no debe estar nunca en el HTML.
+  </div>
+</div>
+
+</body>
+</html>
